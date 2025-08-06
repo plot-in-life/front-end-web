@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<div layout:fragment="content">
+    <div class="container mt-4">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h1 class="h4 mb-0" id="room-name" th:text="${roomId}">Chat Room</h1>
+                <a href="/rooms" class="btn btn-secondary btn-sm">Back to Rooms</a>
+            </div>
+            <div class="card-body">
+                <div id="messages-container" class="p-3 mb-3 bg-white border rounded" style="height: 75vh; overflow-y: auto;">
+                    <div th:each="msg : ${messages}" class="mb-2 d-flex flex-column" th:classappend="${msg.sender == #authentication.name ? 'align-items-end' : 'align-items-start'}">
+                        <div class="px-3 py-2 rounded" th:classappend="${msg.sender == #authentication.name ? 'bg-primary text-white' : 'bg-secondary text-white'}">
+                            <span th:text="${msg.message}"></span>
+                        </div>
+                        <small class="text-muted">
+                            <span th:text="${msg.sender}"></span> at <span th:text="${msg.sendTime}"></span>
+                        </small>
+                    </div>
+                </div>
+                <form th:action="@{/chat/rooms/{roomId}/messages(roomId=${roomId})}" method="post" class="input-group">
+                    <input type="text" id="message-input" name="content" class="form-control" placeholder="Type your message..." required>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
